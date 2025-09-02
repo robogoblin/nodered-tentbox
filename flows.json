@@ -1,1 +1,449 @@
-[]
+[
+    {
+        "id": "852f3c933915c504",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "233188837df306f0",
+        "type": "group",
+        "z": "852f3c933915c504",
+        "style": {
+            "stroke": "#3e404a",
+            "stroke-opacity": "1",
+            "fill": "#21222c",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "nw",
+            "color": "#f8f8f2"
+        },
+        "nodes": [
+            "cabb924bd7beb40a",
+            "d424db64d0ce5c8a",
+            "799287f9ae7f858f",
+            "dcadfad0fa833368",
+            "f673e20dccac7bd1",
+            "87228f49a9f2b2b8",
+            "ad17bf504a3705cb",
+            "1b5c14032b777239",
+            "efd4d13d3f95271d"
+        ],
+        "x": 1134,
+        "y": 59,
+        "w": 792,
+        "h": 262
+    },
+    {
+        "id": "8fb597d3a46fc234",
+        "type": "Cache",
+        "name": "dht22_readings",
+        "defaultTtl": "3600",
+        "checkPeriod": ""
+    },
+    {
+        "id": "9a2a6fe9.ad297",
+        "type": "Cache",
+        "name": "abcd",
+        "defaultTtl": "10",
+        "checkPeriod": "30"
+    },
+    {
+        "id": "87228f49a9f2b2b8",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "trigger on",
+        "props": [
+            {
+                "p": "requested_state",
+                "v": "on",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 1240,
+        "y": 100,
+        "wires": [
+            [
+                "cabb924bd7beb40a",
+                "efd4d13d3f95271d"
+            ]
+        ]
+    },
+    {
+        "id": "ad17bf504a3705cb",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "trigger off",
+        "props": [
+            {
+                "p": "requested_state",
+                "v": "off",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 1240,
+        "y": 140,
+        "wires": [
+            [
+                "cabb924bd7beb40a",
+                "efd4d13d3f95271d"
+            ]
+        ]
+    },
+    {
+        "id": "cabb924bd7beb40a",
+        "type": "switch",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "state",
+        "property": "requested_state",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "on",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "off",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 1450,
+        "y": 160,
+        "wires": [
+            [
+                "dcadfad0fa833368"
+            ],
+            [
+                "799287f9ae7f858f"
+            ]
+        ]
+    },
+    {
+        "id": "d424db64d0ce5c8a",
+        "type": "rpi-gpio out",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "relay1",
+        "pin": "18",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 1790,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "799287f9ae7f858f",
+        "type": "change",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "turn off",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "0",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1600,
+        "y": 180,
+        "wires": [
+            [
+                "d424db64d0ce5c8a",
+                "f673e20dccac7bd1"
+            ]
+        ]
+    },
+    {
+        "id": "dcadfad0fa833368",
+        "type": "change",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "turn on",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1600,
+        "y": 140,
+        "wires": [
+            [
+                "d424db64d0ce5c8a",
+                "f673e20dccac7bd1"
+            ]
+        ]
+    },
+    {
+        "id": "f673e20dccac7bd1",
+        "type": "debug",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "Relay 1 state",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1810,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "c51469d19154cc03",
+        "type": "http in",
+        "z": "852f3c933915c504",
+        "name": "",
+        "url": "/switch/:id",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 220,
+        "wires": [
+            [
+                "0b53d9e25612c565"
+            ]
+        ]
+    },
+    {
+        "id": "668795573529a3f5",
+        "type": "http response",
+        "z": "852f3c933915c504",
+        "name": "/switch/:id - response",
+        "statusCode": "",
+        "headers": {},
+        "x": 620,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "0b53d9e25612c565",
+        "type": "function",
+        "z": "852f3c933915c504",
+        "name": "relay state router",
+        "func": "// Output 1: work message to the switch\n// Output 2: HTTP response message to the http response node\n\nconst err = (code, message) => [\n  {}, \n  { \n    req: msg.req,\n    res: msg.res,\n    statusCode: code, payload: { error: message } \n  }\n];\n\ntry {\n  // Body parser puts JSON on msg.payload when skipBodyParsing=false\n  const body = (typeof msg.payload === 'string') ?\n  JSON.parse(msg.payload)\n  : msg.payload;\n\n  if (!body || typeof body.requested_state === 'undefined') {\n    return err(400, \"missing 'requested_state' in body\");\n  }\n\n  // Normalize inputs\n  msg.requested_state = String(body.requested_state).toLowerCase();\n  msg.relay_id = Number(msg.params?.id ?? msg.req?.params?.id);\n\n  if (\n    !Number.isInteger(msg.relay_id) \n    || msg.relay_id < 1 \n    || msg.relay_id > 16\n  ) { return err(400, \"invalid relay id (must be 1..16)\"); }\n\n  // Success ACK for the HTTP client\n  const ack = {\n    statusCode: 201,\n    payload: {\n        ok: true,\n        relay_id: msg.relay_id,\n        requested_state: msg.requested_state\n    },\n    req: msg.req,\n    res: msg.res\n  };\n\n  // Send the work message to the switch AND reply to HTTP right away\n  return [msg, ack];\n\n} catch (e) {\n  node.error(\"Failed to parse input: \" + e.message, msg);\n  return err(400, \"invalid JSON body\");\n}",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 220,
+        "wires": [
+            [
+                "df2ff966b06b7d26"
+            ],
+            [
+                "668795573529a3f5"
+            ]
+        ]
+    },
+    {
+        "id": "df2ff966b06b7d26",
+        "type": "switch",
+        "z": "852f3c933915c504",
+        "name": "",
+        "property": "relay_id",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "2",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "3",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "4",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "5",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "6",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "7",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "8",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "9",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "10",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "11",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "12",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "13",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "14",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "15",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "16",
+                "vt": "num"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 16,
+        "x": 790,
+        "y": 180,
+        "wires": [
+            [
+                "599f75739eba8c9e"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "1b5c14032b777239",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "relay 1 - web in",
+        "links": [
+            "599f75739eba8c9e"
+        ],
+        "x": 1175,
+        "y": 200,
+        "wires": [
+            [
+                "efd4d13d3f95271d",
+                "cabb924bd7beb40a"
+            ]
+        ]
+    },
+    {
+        "id": "599f75739eba8c9e",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay 1 - web out",
+        "mode": "link",
+        "links": [
+            "1b5c14032b777239"
+        ],
+        "x": 925,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "efd4d13d3f95271d",
+        "type": "debug",
+        "z": "852f3c933915c504",
+        "g": "233188837df306f0",
+        "name": "relay 1 - web input",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "requested_state",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 1470,
+        "y": 280,
+        "wires": []
+    }
+]
