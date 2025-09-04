@@ -8,7 +8,219 @@
         "env": []
     },
     {
-        "id": "233188837df306f0",
+        "id": "7b9ea26770074c1c",
+        "type": "subflow",
+        "name": "Toaster",
+        "info": "",
+        "category": "",
+        "in": [],
+        "out": [
+            {
+                "x": 580,
+                "y": 180,
+                "wires": [
+                    {
+                        "id": "bc3375dd5277d45b",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "4403274913bf54ba",
+        "type": "subflow",
+        "name": "Relay State",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 140,
+                "y": 120,
+                "wires": [
+                    {
+                        "id": "34b9c892838344af"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 720,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "047e25b746816e41",
+                        "port": 0
+                    }
+                ]
+            },
+            {
+                "x": 720,
+                "y": 200,
+                "wires": [
+                    {
+                        "id": "825f240e836ee744",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "type": "str",
+                "value": "",
+                "ui": {
+                    "icon": "font-awesome/fa-tag",
+                    "label": {
+                        "en-US": "Device Name"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "str"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "RELAY_PIN",
+                "type": "num",
+                "value": "",
+                "ui": {
+                    "icon": "font-awesome/fa-lightbulb-o",
+                    "label": {
+                        "en-US": "Relay pin"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "num"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "type": "str",
+                "value": "",
+                "ui": {
+                    "icon": "font-awesome/fa-arrow-down",
+                    "label": {
+                        "en-US": "Location"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "str"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "RELAY_NOTES",
+                "type": "str",
+                "value": "",
+                "ui": {
+                    "icon": "font-awesome/fa-book",
+                    "label": {
+                        "en-US": "Notes"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "str"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "false",
+                "ui": {
+                    "label": {
+                        "en-US": "On at start up"
+                    },
+                    "type": "checkbox"
+                }
+            }
+        ],
+        "meta": {},
+        "color": "#3FADB5",
+        "icon": "node-red/db.svg",
+        "status": {
+            "x": 380,
+            "y": 40,
+            "wires": [
+                {
+                    "id": "157a743ff41a98f2",
+                    "port": 0
+                }
+            ]
+        }
+    },
+    {
+        "id": "245a5a3897135b44",
+        "type": "subflow",
+        "name": "HTTP Relay Switch control",
+        "info": "",
+        "category": "",
+        "in": [],
+        "out": [
+            {
+                "x": 740,
+                "y": 260,
+                "wires": [
+                    {
+                        "id": "f7a63ee5c22f06b8",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99",
+        "status": {
+            "x": 600,
+            "y": 240,
+            "wires": [
+                {
+                    "id": "d824ba2838ea8bff",
+                    "port": 0
+                }
+            ]
+        }
+    },
+    {
+        "id": "303381172d411c00",
+        "type": "subflow",
+        "name": "HTTP GET Relay Switch Status",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 360,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "e132281fecab85ba"
+                    }
+                ]
+            }
+        ],
+        "out": [],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "2d29db3b687701eb",
         "type": "group",
         "z": "852f3c933915c504",
         "style": {
@@ -21,20 +233,211 @@
             "color": "#f8f8f2"
         },
         "nodes": [
-            "cabb924bd7beb40a",
-            "d424db64d0ce5c8a",
-            "799287f9ae7f858f",
-            "dcadfad0fa833368",
-            "f673e20dccac7bd1",
-            "87228f49a9f2b2b8",
-            "ad17bf504a3705cb",
-            "1b5c14032b777239",
-            "efd4d13d3f95271d"
+            "cd4569348896f575",
+            "83c2bcf774b30742",
+            "cbcb933c8186dbfe",
+            "d226ac90cd71ecf1",
+            "2631180c9eeeb2a6",
+            "fbc502cfc396969d"
         ],
-        "x": 1134,
+        "x": 1314,
         "y": 59,
-        "w": 792,
-        "h": 262
+        "w": 672,
+        "h": 162
+    },
+    {
+        "id": "3f048e58a35ae67c",
+        "type": "group",
+        "z": "852f3c933915c504",
+        "style": {
+            "stroke": "#3e404a",
+            "stroke-opacity": "1",
+            "fill": "#21222c",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "nw",
+            "color": "#f8f8f2"
+        },
+        "nodes": [
+            "fef10c0134a6ce15",
+            "787cd90b154c8ee7",
+            "42ece3907f0fd2b8",
+            "f6b67cd132a2c9b7",
+            "4b553eab29f87720",
+            "a3eeb44bf7fe64c8"
+        ],
+        "x": 1314,
+        "y": 239,
+        "w": 672,
+        "h": 162
+    },
+    {
+        "id": "9357f02eecfdddf0",
+        "type": "group",
+        "z": "852f3c933915c504",
+        "style": {
+            "stroke": "#3e404a",
+            "stroke-opacity": "1",
+            "fill": "#21222c",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "nw",
+            "color": "#f8f8f2"
+        },
+        "nodes": [
+            "16c7470e81d6a882",
+            "38bb58ca8f69218f",
+            "e3139f9ed486f668",
+            "b0a27fcb5a952005",
+            "f921acd58adfb9bf",
+            "f2500719f835a2c3"
+        ],
+        "x": 1314,
+        "y": 419,
+        "w": 672,
+        "h": 162
+    },
+    {
+        "id": "88c13e162b767af6",
+        "type": "group",
+        "z": "852f3c933915c504",
+        "style": {
+            "stroke": "#3e404a",
+            "stroke-opacity": "1",
+            "fill": "#21222c",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "nw",
+            "color": "#f8f8f2"
+        },
+        "nodes": [
+            "5cf00570375b687e",
+            "4f2ffb2edfebe7e8",
+            "3c7dc9aa32060fcb",
+            "e6306e7abd3833cd",
+            "bf25a4ecd93d7e6d",
+            "6709b31cd2415c6c"
+        ],
+        "x": 1314,
+        "y": 599,
+        "w": 672,
+        "h": 162
+    },
+    {
+        "id": "79529a6ab11a4b2f",
+        "type": "group",
+        "z": "852f3c933915c504",
+        "style": {
+            "stroke": "#3e404a",
+            "stroke-opacity": "1",
+            "fill": "#21222c",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "nw",
+            "color": "#f8f8f2"
+        },
+        "nodes": [
+            "612a17c5a4f04b99",
+            "612e4797eec49bb5",
+            "8022b1a5873299ff",
+            "ae95cec96ad774f5",
+            "7dd6042a5751706f",
+            "686c958f47c085d8"
+        ],
+        "x": 2014,
+        "y": 59,
+        "w": 672,
+        "h": 162
+    },
+    {
+        "id": "6ab9cdb71e88882e",
+        "type": "group",
+        "z": "852f3c933915c504",
+        "style": {
+            "stroke": "#3e404a",
+            "stroke-opacity": "1",
+            "fill": "#21222c",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "nw",
+            "color": "#f8f8f2"
+        },
+        "nodes": [
+            "7cf4bcc5c42281bf",
+            "102c423d34e48f1d",
+            "06130a32898f0cf4",
+            "28fb404ed4ae1821",
+            "52086c0101e66cba",
+            "56afb84d5587aef0"
+        ],
+        "x": 2014,
+        "y": 239,
+        "w": 672,
+        "h": 162
+    },
+    {
+        "id": "1e81e622813faacd",
+        "type": "group",
+        "z": "852f3c933915c504",
+        "style": {
+            "stroke": "#3e404a",
+            "stroke-opacity": "1",
+            "fill": "#21222c",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "nw",
+            "color": "#f8f8f2"
+        },
+        "nodes": [
+            "b82d4e3551b1aa26",
+            "ff627e47371576ab",
+            "a2ca7eb94314dd08",
+            "72142094bd7e908a",
+            "1e8b4f1e4387df3c",
+            "73077a873a6ca2a1"
+        ],
+        "x": 2014,
+        "y": 419,
+        "w": 672,
+        "h": 162
+    },
+    {
+        "id": "2e357d29983e5265",
+        "type": "group",
+        "z": "852f3c933915c504",
+        "style": {
+            "stroke": "#3e404a",
+            "stroke-opacity": "1",
+            "fill": "#21222c",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "nw",
+            "color": "#f8f8f2"
+        },
+        "nodes": [
+            "f1d9a5c018e51cdc",
+            "809dbdad62d6b5c9",
+            "60a64461138a39c6",
+            "d0b115abf3dc1125",
+            "e797d55e575d1812",
+            "43267e0d33ce3f41"
+        ],
+        "x": 2014,
+        "y": 599,
+        "w": 672,
+        "h": 162
+    },
+    {
+        "id": "34b9c892838344af",
+        "type": "junction",
+        "z": "4403274913bf54ba",
+        "x": 220,
+        "y": 120,
+        "wires": [
+            [
+                "4953266a164a2571"
+            ]
+        ]
     },
     {
         "id": "8fb597d3a46fc234",
@@ -51,16 +454,13 @@
         "checkPeriod": "30"
     },
     {
-        "id": "87228f49a9f2b2b8",
+        "id": "bc3375dd5277d45b",
         "type": "inject",
-        "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "trigger on",
+        "z": "7b9ea26770074c1c",
+        "name": "Send toaster",
         "props": [
             {
-                "p": "requested_state",
-                "v": "on",
-                "vt": "str"
+                "p": "payload"
             }
         ],
         "repeat": "",
@@ -68,156 +468,242 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
-        "x": 1240,
+        "payload": "toaster",
+        "payloadType": "str",
+        "x": 350,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4953266a164a2571",
+        "type": "function",
+        "z": "4403274913bf54ba",
+        "name": "Determine Action",
+        "func": "const err = (/** @type string */ message) => {\n    throw message;\n}\n\n\nconst validActions = [\"get\", \"init\", \"set\"];\nconst validStates = [\"on\", \"off\"];\n\nif (!validActions.includes(msg.action)) {\n    err(\"msg.action \" + msg.action + \" is not valid\");\n}\nlet output = {};\n\nswitch (msg.action) {\n    case \"set\":\n        if (!validStates.includes(msg.payload)) {\n            err(\"msg.payload \" + msg.payload + \" is not valid\");\n        }\n        if (msg.payload == \"on\") {\n            output[\"payload\"] =  0;\n        } else {\n            output[\"payload\"] =  1;\n        }\n    break;\n    case \"init\":\n        if (env.get(\"RELAY_START_STATE\")) {\n            output[\"payload\"] =  0;\n        } else {\n            output[\"payload\"] =  1;\n        }\n    break;\n}\n\nreturn output",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 120,
+        "wires": [
+            [
+                "047e25b746816e41",
+                "825f240e836ee744"
+            ]
+        ]
+    },
+    {
+        "id": "047e25b746816e41",
+        "type": "function",
+        "z": "4403274913bf54ba",
+        "name": "Set RPi - output",
+        "func": "return {payload: msg.payload}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Code added here will be run once\n// whenever the node is started.\nlet payload = 0\nif (env.get(\"RELAY_STARTUP_STATE\")) {\n    return payload = 1\n}\n\nreturn {payload: payload}",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
         "y": 100,
         "wires": [
             [
-                "cabb924bd7beb40a",
-                "efd4d13d3f95271d"
+                "3461ceedc82ec69b"
             ]
         ]
     },
     {
-        "id": "ad17bf504a3705cb",
+        "id": "825f240e836ee744",
+        "type": "function",
+        "z": "4403274913bf54ba",
+        "name": "Update state",
+        "func": "const pin = env.get(\"RELAY_PIN\")\nif ( pin == undefined) {\n    node.error(\"RELAY_PIN must be set\", msg);\n}\n\nconst stateVar = \"currentRelayState\";\nlet currentState;\n\nswitch (msg.payload) {\n    case 0:\n        currentState = \"off\";\n    break;\n    case 1:\n        currentState = \"on\";\n    break;\n}\n\nnode.status({fill:\"blue\",shape:\"ring\",text:currentState});\n\nreturn {\n    action: \"set\",\n    payload: {\n        [pin]: {\n            name: env.get(\"RELAY_NAME\"),\n            location: env.get(\"RELAY_LOCATION\"),\n            notes: env.get(\"RELAY_NOTES\"),\n            lastKnownState: currentState\n        }\n    }\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 160,
+        "wires": [
+            [
+                "3461ceedc82ec69b"
+            ]
+        ]
+    },
+    {
+        "id": "157a743ff41a98f2",
+        "type": "status",
+        "z": "4403274913bf54ba",
+        "name": "",
+        "scope": [
+            "825f240e836ee744"
+        ],
+        "x": 240,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c345471e3acb7dc2",
         "type": "inject",
-        "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "trigger off",
+        "z": "4403274913bf54ba",
+        "name": "Init Relay",
         "props": [
             {
-                "p": "requested_state",
-                "v": "off",
+                "p": "action",
+                "v": "init",
                 "vt": "str"
             }
         ],
         "repeat": "",
         "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
+        "once": true,
+        "onceDelay": "1",
         "topic": "",
-        "x": 1240,
-        "y": 140,
-        "wires": [
-            [
-                "cabb924bd7beb40a",
-                "efd4d13d3f95271d"
-            ]
-        ]
-    },
-    {
-        "id": "cabb924bd7beb40a",
-        "type": "switch",
-        "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "state",
-        "property": "requested_state",
-        "propertyType": "msg",
-        "rules": [
-            {
-                "t": "eq",
-                "v": "on",
-                "vt": "str"
-            },
-            {
-                "t": "eq",
-                "v": "off",
-                "vt": "str"
-            }
-        ],
-        "checkall": "false",
-        "repair": false,
-        "outputs": 2,
-        "x": 1450,
-        "y": 160,
-        "wires": [
-            [
-                "dcadfad0fa833368"
-            ],
-            [
-                "799287f9ae7f858f"
-            ]
-        ]
-    },
-    {
-        "id": "d424db64d0ce5c8a",
-        "type": "rpi-gpio out",
-        "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "relay1",
-        "pin": "18",
-        "set": true,
-        "level": "0",
-        "freq": "",
-        "out": "out",
-        "bcm": true,
-        "x": 1790,
-        "y": 160,
-        "wires": []
-    },
-    {
-        "id": "799287f9ae7f858f",
-        "type": "change",
-        "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "turn off",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "0",
-                "tot": "str"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1600,
+        "x": 100,
         "y": 180,
         "wires": [
             [
-                "d424db64d0ce5c8a",
-                "f673e20dccac7bd1"
+                "34b9c892838344af"
             ]
         ]
     },
     {
-        "id": "dcadfad0fa833368",
-        "type": "change",
-        "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "turn on",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "1",
-                "tot": "str"
-            }
+        "id": "fcdf3c369ca6b41e",
+        "type": "comment",
+        "z": "4403274913bf54ba",
+        "name": "RPi Ping output",
+        "info": "",
+        "x": 840,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "46c6fd8c4a9fb0e4",
+        "type": "comment",
+        "z": "4403274913bf54ba",
+        "name": "Status Cache output",
+        "info": "",
+        "x": 850,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "3461ceedc82ec69b",
+        "type": "debug",
+        "z": "4403274913bf54ba",
+        "d": true,
+        "name": "relay state output",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 790,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "076f590976733563",
+        "type": "http in",
+        "z": "245a5a3897135b44",
+        "name": "",
+        "url": "/switch/:id",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 280,
+        "y": 280,
+        "wires": [
+            [
+                "f7a63ee5c22f06b8"
+            ]
+        ]
+    },
+    {
+        "id": "f7a63ee5c22f06b8",
+        "type": "function",
+        "z": "245a5a3897135b44",
+        "name": "relay state router",
+        "func": "// Output 1: work message to the switch\n// Output 2: HTTP response message to the http response node\n\nconst err = (code, message) => [\n  {}, \n  { \n    req: msg.req,\n    res: msg.res,\n    statusCode: code, payload: { error: message } \n  }\n];\nconst setErrorStatus = () => {\n  node.status({fill:\"red\",shape:\"dot\",text:\"bad request\"});\n}\nconst setGoodStatus = () => {\n  node.status({ fill: \"green\", shape: \"dot\", text: \"ok\" });\n}\n\nconst validStates = [\"on\", \"off\"];\n\ntry {\n  // Body parser puts JSON on msg.payload when skipBodyParsing=false\n  const body = (typeof msg.payload === 'string') ?\n  JSON.parse(msg.payload)\n  : msg.payload;\n\n  if (!body || typeof body.requested_state === 'undefined') {\n    setErrorStatus();\n    return err(400, \"missing 'requested_state' in body\");\n  }\n\n  if (!validStates.includes(body.requested_state)) {\n    setErrorStatus();\n    return err(\n      400,\n      \"requested_state \"\n      + body.requested_state\n      + \" is not valid. Only \"\n      + validStates +\n      \" will be accepted.\")\n  }\n  \n  // Normalize inputs\n  msg.payload = String(body.requested_state).toLowerCase();\n  msg.action = \"set\"\n  msg.relay_id = Number(msg.params?.id ?? msg.req?.params?.id);\n\n  if (\n    !Number.isInteger(msg.relay_id) \n    || msg.relay_id < 1 \n    || msg.relay_id > 16\n  ) { \n    setErrorStatus();\n    return err(400, \"invalid relay id (must be 1..8)\"); \n  }\n\n  // Success ACK for the HTTP client\n  const ack = {\n    statusCode: 201,\n    payload: {\n        ok: true,\n        relay_id: msg.relay_id,\n        requested_state: msg.requested_state\n    },\n    req: msg.req,\n    res: msg.res\n  };\n\n  setGoodStatus();\n  // Send the work message to the switch AND reply to HTTP right away\n  return [msg, ack];\n\n} catch (e) {\n  node.error(\"Failed to parse input: \" + e.message, msg);\n  setErrorStatus();\n  return err(400, \"invalid JSON body\");\n}",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 280,
+        "wires": [
+            [],
+            [
+                "a29fbdab65cdce7f"
+            ]
+        ]
+    },
+    {
+        "id": "d824ba2838ea8bff",
+        "type": "status",
+        "z": "245a5a3897135b44",
+        "name": "",
+        "scope": [
+            "f7a63ee5c22f06b8"
         ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1600,
+        "x": 500,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a29fbdab65cdce7f",
+        "type": "http response",
+        "z": "245a5a3897135b44",
+        "name": "/switch/:id - response",
+        "statusCode": "",
+        "headers": {},
+        "x": 820,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "e132281fecab85ba",
+        "type": "function",
+        "z": "303381172d411c00",
+        "name": "relay cache",
+        "func": "let cacheName = \"relayStateCache\";\nlet cache = context.get(\"relayStateCache\") || {};\n\nswitch (msg.action) {\n    case \"get\":\n        let web = {};\n        if (msg.req !== undefined) {\n            web = {\n                req: msg.req,\n                res: msg.res\n            }\n        };\n        return {...{payload: cache}, ...web}\n    break;\n    case \"set\":\n        let merged = {...cache, ...msg.payload}\n        context.set(cacheName, merged)\n        return null\n    break;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
         "y": 140,
         "wires": [
             [
-                "d424db64d0ce5c8a",
-                "f673e20dccac7bd1"
+                "f9f60d5df94e9a04",
+                "3bdf3da7ddaff1b4"
             ]
         ]
     },
     {
-        "id": "f673e20dccac7bd1",
+        "id": "f9f60d5df94e9a04",
         "type": "debug",
-        "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "Relay 1 state",
+        "z": "303381172d411c00",
+        "name": "cache output",
         "active": true,
         "tosidebar": true,
         "console": false,
@@ -226,64 +712,301 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1810,
-        "y": 120,
+        "x": 690,
+        "y": 100,
         "wires": []
     },
     {
-        "id": "c51469d19154cc03",
+        "id": "71bdc3afc3e12d87",
         "type": "http in",
-        "z": "852f3c933915c504",
-        "name": "",
-        "url": "/switch/:id",
-        "method": "post",
+        "z": "303381172d411c00",
+        "name": "Get Switches state",
+        "url": "/switch",
+        "method": "get",
         "upload": false,
         "skipBodyParsing": false,
         "swaggerDoc": "",
-        "x": 180,
-        "y": 220,
+        "x": 150,
+        "y": 140,
         "wires": [
             [
-                "0b53d9e25612c565"
+                "4215c96c316932c8"
             ]
         ]
     },
     {
-        "id": "668795573529a3f5",
-        "type": "http response",
-        "z": "852f3c933915c504",
-        "name": "/switch/:id - response",
-        "statusCode": "",
-        "headers": {},
-        "x": 620,
-        "y": 240,
-        "wires": []
-    },
-    {
-        "id": "0b53d9e25612c565",
+        "id": "4215c96c316932c8",
         "type": "function",
-        "z": "852f3c933915c504",
-        "name": "relay state router",
-        "func": "// Output 1: work message to the switch\n// Output 2: HTTP response message to the http response node\n\nconst err = (code, message) => [\n  {}, \n  { \n    req: msg.req,\n    res: msg.res,\n    statusCode: code, payload: { error: message } \n  }\n];\n\ntry {\n  // Body parser puts JSON on msg.payload when skipBodyParsing=false\n  const body = (typeof msg.payload === 'string') ?\n  JSON.parse(msg.payload)\n  : msg.payload;\n\n  if (!body || typeof body.requested_state === 'undefined') {\n    return err(400, \"missing 'requested_state' in body\");\n  }\n\n  // Normalize inputs\n  msg.requested_state = String(body.requested_state).toLowerCase();\n  msg.relay_id = Number(msg.params?.id ?? msg.req?.params?.id);\n\n  if (\n    !Number.isInteger(msg.relay_id) \n    || msg.relay_id < 1 \n    || msg.relay_id > 16\n  ) { return err(400, \"invalid relay id (must be 1..16)\"); }\n\n  // Success ACK for the HTTP client\n  const ack = {\n    statusCode: 201,\n    payload: {\n        ok: true,\n        relay_id: msg.relay_id,\n        requested_state: msg.requested_state\n    },\n    req: msg.req,\n    res: msg.res\n  };\n\n  // Send the work message to the switch AND reply to HTTP right away\n  return [msg, ack];\n\n} catch (e) {\n  node.error(\"Failed to parse input: \" + e.message, msg);\n  return err(400, \"invalid JSON body\");\n}",
-        "outputs": 2,
+        "z": "303381172d411c00",
+        "name": "set get",
+        "func": "msg.action = \"get\"\nreturn msg;",
+        "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 390,
-        "y": 220,
+        "x": 330,
+        "y": 140,
         "wires": [
             [
-                "df2ff966b06b7d26"
-            ],
-            [
-                "668795573529a3f5"
+                "e132281fecab85ba"
             ]
         ]
     },
     {
-        "id": "df2ff966b06b7d26",
+        "id": "3bdf3da7ddaff1b4",
+        "type": "http response",
+        "z": "303381172d411c00",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 670,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "9a210d751025d8fb",
+        "type": "comment",
+        "z": "303381172d411c00",
+        "name": "action: set",
+        "info": "",
+        "x": 400,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "25d44a9bc17159f1",
+        "type": "rpi-dht22",
+        "z": "852f3c933915c504",
+        "name": "dht22 - 1",
+        "topic": "rpi-dht22-1",
+        "dht": 22,
+        "pintype": "0",
+        "pin": "13",
+        "x": 420,
+        "y": 640,
+        "wires": [
+            [
+                "5531704f8d5d38cd"
+            ]
+        ]
+    },
+    {
+        "id": "5531704f8d5d38cd",
+        "type": "debug",
+        "z": "852f3c933915c504",
+        "name": "dht22 - 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "1c3645838a5978b5",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 240,
+        "y": 640,
+        "wires": [
+            [
+                "25d44a9bc17159f1"
+            ]
+        ]
+    },
+    {
+        "id": "cd4569348896f575",
+        "type": "rpi-gpio out",
+        "z": "852f3c933915c504",
+        "g": "2d29db3b687701eb",
+        "name": "Relay1 - GPIO A18",
+        "pin": "18",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 1870,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "83c2bcf774b30742",
+        "type": "subflow:4403274913bf54ba",
+        "z": "852f3c933915c504",
+        "g": "2d29db3b687701eb",
+        "name": "Relay A1",
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "value": "Relay A1",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_PIN",
+                "value": "18",
+                "type": "num"
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "value": "Shower",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_NOTES",
+                "value": "Was under the oak tree at first.",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "true"
+            }
+        ],
+        "x": 1680,
+        "y": 140,
+        "wires": [
+            [
+                "cd4569348896f575"
+            ],
+            [
+                "fbc502cfc396969d"
+            ]
+        ]
+    },
+    {
+        "id": "cbcb933c8186dbfe",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "2d29db3b687701eb",
+        "name": "switch on",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 1500,
+        "y": 100,
+        "wires": [
+            [
+                "83c2bcf774b30742"
+            ]
+        ]
+    },
+    {
+        "id": "d226ac90cd71ecf1",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "2d29db3b687701eb",
+        "name": "switch off",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 1500,
+        "y": 140,
+        "wires": [
+            [
+                "83c2bcf774b30742"
+            ]
+        ]
+    },
+    {
+        "id": "3ee138026f4cddfb",
+        "type": "catch",
+        "z": "852f3c933915c504",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 180,
+        "y": 40,
+        "wires": [
+            [
+                "544b167c17c13c49"
+            ]
+        ]
+    },
+    {
+        "id": "544b167c17c13c49",
+        "type": "debug",
+        "z": "852f3c933915c504",
+        "name": "Errors catch",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 350,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "71faec58ee7681b9",
+        "type": "subflow:245a5a3897135b44",
+        "z": "852f3c933915c504",
+        "name": "",
+        "x": 230,
+        "y": 300,
+        "wires": [
+            [
+                "3a8f466cb7ba15ae"
+            ]
+        ]
+    },
+    {
+        "id": "3a8f466cb7ba15ae",
         "type": "switch",
         "z": "852f3c933915c504",
         "name": "",
@@ -329,121 +1052,1302 @@
                 "t": "eq",
                 "v": "8",
                 "vt": "num"
-            },
-            {
-                "t": "eq",
-                "v": "9",
-                "vt": "num"
-            },
-            {
-                "t": "eq",
-                "v": "10",
-                "vt": "num"
-            },
-            {
-                "t": "eq",
-                "v": "11",
-                "vt": "num"
-            },
-            {
-                "t": "eq",
-                "v": "12",
-                "vt": "num"
-            },
-            {
-                "t": "eq",
-                "v": "13",
-                "vt": "num"
-            },
-            {
-                "t": "eq",
-                "v": "14",
-                "vt": "num"
-            },
-            {
-                "t": "eq",
-                "v": "15",
-                "vt": "num"
-            },
-            {
-                "t": "eq",
-                "v": "16",
-                "vt": "num"
             }
         ],
         "checkall": "false",
         "repair": false,
-        "outputs": 16,
-        "x": 790,
-        "y": 180,
+        "outputs": 8,
+        "x": 450,
+        "y": 300,
         "wires": [
             [
-                "599f75739eba8c9e"
+                "6836df87d1d7c661"
             ],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            []
-        ]
-    },
-    {
-        "id": "1b5c14032b777239",
-        "type": "link in",
-        "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "relay 1 - web in",
-        "links": [
-            "599f75739eba8c9e"
-        ],
-        "x": 1175,
-        "y": 200,
-        "wires": [
             [
-                "efd4d13d3f95271d",
-                "cabb924bd7beb40a"
+                "9708455d6e71f147"
+            ],
+            [
+                "18c2e1993bfd479a"
+            ],
+            [
+                "2fca94ae0d33c8b0"
+            ],
+            [
+                "d1c3ed2044e65fff"
+            ],
+            [
+                "cb5728220bed004c"
+            ],
+            [
+                "e8bfb47f28adc30c"
+            ],
+            [
+                "f60727e06ccc1618"
             ]
         ]
     },
     {
-        "id": "599f75739eba8c9e",
-        "type": "link out",
+        "id": "fef10c0134a6ce15",
+        "type": "rpi-gpio out",
         "z": "852f3c933915c504",
-        "name": "relay 1 - web out",
-        "mode": "link",
-        "links": [
-            "1b5c14032b777239"
-        ],
-        "x": 925,
-        "y": 20,
+        "g": "3f048e58a35ae67c",
+        "name": "Relay A2 - GPIO 23",
+        "pin": "23",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 1870,
+        "y": 280,
         "wires": []
     },
     {
-        "id": "efd4d13d3f95271d",
-        "type": "debug",
+        "id": "787cd90b154c8ee7",
+        "type": "subflow:4403274913bf54ba",
         "z": "852f3c933915c504",
-        "g": "233188837df306f0",
-        "name": "relay 1 - web input",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": true,
-        "complete": "requested_state",
-        "targetType": "msg",
-        "statusVal": "payload",
-        "statusType": "auto",
-        "x": 1470,
+        "g": "3f048e58a35ae67c",
+        "name": "Relay A2",
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "value": "Relay A2",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_PIN",
+                "value": "23",
+                "type": "num"
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "value": "Shower",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_NOTES",
+                "value": "Was under the oak tree at first.",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "true"
+            }
+        ],
+        "x": 1680,
+        "y": 320,
+        "wires": [
+            [
+                "fef10c0134a6ce15"
+            ],
+            [
+                "a3eeb44bf7fe64c8"
+            ]
+        ]
+    },
+    {
+        "id": "42ece3907f0fd2b8",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "3f048e58a35ae67c",
+        "name": "switch on",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 1500,
+        "y": 280,
+        "wires": [
+            [
+                "787cd90b154c8ee7"
+            ]
+        ]
+    },
+    {
+        "id": "f6b67cd132a2c9b7",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "3f048e58a35ae67c",
+        "name": "switch off",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 1500,
+        "y": 320,
+        "wires": [
+            [
+                "787cd90b154c8ee7"
+            ]
+        ]
+    },
+    {
+        "id": "2631180c9eeeb2a6",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "2d29db3b687701eb",
+        "name": "-> relay A1 - http set state",
+        "links": [
+            "6836df87d1d7c661"
+        ],
+        "x": 1450,
+        "y": 180,
+        "wires": [
+            [
+                "83c2bcf774b30742"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "6836df87d1d7c661",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay A1 - http set state ->",
+        "mode": "link",
+        "links": [
+            "2631180c9eeeb2a6"
+        ],
+        "x": 720,
+        "y": 160,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "9708455d6e71f147",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay A2 - http set state ->",
+        "mode": "link",
+        "links": [
+            "4b553eab29f87720"
+        ],
+        "x": 720,
+        "y": 200,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "4b553eab29f87720",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "3f048e58a35ae67c",
+        "name": "-> relay A2 - http set state",
+        "links": [
+            "9708455d6e71f147"
+        ],
+        "x": 1450,
+        "y": 360,
+        "wires": [
+            [
+                "787cd90b154c8ee7"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "f53df6918abc401a",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "name": "Relay Cache ->",
+        "links": [
+            "a3eeb44bf7fe64c8",
+            "fbc502cfc396969d",
+            "f9b859831d036b96",
+            "f2500719f835a2c3",
+            "6709b31cd2415c6c",
+            "686c958f47c085d8",
+            "56afb84d5587aef0",
+            "73077a873a6ca2a1",
+            "43267e0d33ce3f41"
+        ],
+        "x": 200,
+        "y": 100,
+        "wires": [
+            [
+                "9e1e8688383d1454"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "a3eeb44bf7fe64c8",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "g": "3f048e58a35ae67c",
+        "name": "-> Relay Cache",
+        "mode": "link",
+        "links": [
+            "f53df6918abc401a"
+        ],
+        "x": 1860,
+        "y": 340,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "fbc502cfc396969d",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "g": "2d29db3b687701eb",
+        "name": "-> Relay Cache",
+        "mode": "link",
+        "links": [
+            "f53df6918abc401a"
+        ],
+        "x": 1860,
+        "y": 160,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "9e1e8688383d1454",
+        "type": "subflow:303381172d411c00",
+        "z": "852f3c933915c504",
+        "name": "",
+        "x": 450,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "16c7470e81d6a882",
+        "type": "rpi-gpio out",
+        "z": "852f3c933915c504",
+        "g": "9357f02eecfdddf0",
+        "name": "Relay A3 - GPIO 24",
+        "pin": "24",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 1870,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "38bb58ca8f69218f",
+        "type": "subflow:4403274913bf54ba",
+        "z": "852f3c933915c504",
+        "g": "9357f02eecfdddf0",
+        "name": "Relay A3",
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "value": "Relay A3",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_PIN",
+                "value": "24",
+                "type": "num"
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "value": "Shower",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_NOTES",
+                "value": "Was under the oak tree at first.",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "true"
+            }
+        ],
+        "x": 1680,
+        "y": 500,
+        "wires": [
+            [
+                "16c7470e81d6a882"
+            ],
+            [
+                "f2500719f835a2c3"
+            ]
+        ]
+    },
+    {
+        "id": "e3139f9ed486f668",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "9357f02eecfdddf0",
+        "name": "switch on",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 1500,
+        "y": 460,
+        "wires": [
+            [
+                "38bb58ca8f69218f"
+            ]
+        ]
+    },
+    {
+        "id": "b0a27fcb5a952005",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "9357f02eecfdddf0",
+        "name": "switch off",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 1500,
+        "y": 500,
+        "wires": [
+            [
+                "38bb58ca8f69218f"
+            ]
+        ]
+    },
+    {
+        "id": "f921acd58adfb9bf",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "9357f02eecfdddf0",
+        "name": "-> relay A3 - http set state",
+        "links": [
+            "18c2e1993bfd479a"
+        ],
+        "x": 1450,
+        "y": 540,
+        "wires": [
+            [
+                "38bb58ca8f69218f"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "f2500719f835a2c3",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "g": "9357f02eecfdddf0",
+        "name": "-> Relay Cache",
+        "mode": "link",
+        "links": [
+            "f53df6918abc401a"
+        ],
+        "x": 1860,
+        "y": 520,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "5cf00570375b687e",
+        "type": "rpi-gpio out",
+        "z": "852f3c933915c504",
+        "g": "88c13e162b767af6",
+        "name": "Relay A4 - GPIO 25",
+        "pin": "25",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 1870,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "4f2ffb2edfebe7e8",
+        "type": "subflow:4403274913bf54ba",
+        "z": "852f3c933915c504",
+        "g": "88c13e162b767af6",
+        "name": "Relay A4",
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "value": "Relay A4",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_PIN",
+                "value": "25",
+                "type": "num"
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "value": "Shower",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_NOTES",
+                "value": "Was under the oak tree at first.",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "true"
+            }
+        ],
+        "x": 1680,
+        "y": 680,
+        "wires": [
+            [
+                "5cf00570375b687e"
+            ],
+            [
+                "6709b31cd2415c6c"
+            ]
+        ]
+    },
+    {
+        "id": "3c7dc9aa32060fcb",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "88c13e162b767af6",
+        "name": "switch on",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 1500,
+        "y": 640,
+        "wires": [
+            [
+                "4f2ffb2edfebe7e8"
+            ]
+        ]
+    },
+    {
+        "id": "e6306e7abd3833cd",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "88c13e162b767af6",
+        "name": "switch off",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 1500,
+        "y": 680,
+        "wires": [
+            [
+                "4f2ffb2edfebe7e8"
+            ]
+        ]
+    },
+    {
+        "id": "bf25a4ecd93d7e6d",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "88c13e162b767af6",
+        "name": "-> relay A4 - http set state",
+        "links": [
+            "2fca94ae0d33c8b0"
+        ],
+        "x": 1450,
+        "y": 720,
+        "wires": [
+            [
+                "4f2ffb2edfebe7e8"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "6709b31cd2415c6c",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "g": "88c13e162b767af6",
+        "name": "-> Relay Cache",
+        "mode": "link",
+        "links": [
+            "f53df6918abc401a"
+        ],
+        "x": 1860,
+        "y": 700,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "612a17c5a4f04b99",
+        "type": "rpi-gpio out",
+        "z": "852f3c933915c504",
+        "g": "79529a6ab11a4b2f",
+        "name": "Relay B2 - GPIO 12",
+        "pin": "12",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 2570,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "612e4797eec49bb5",
+        "type": "subflow:4403274913bf54ba",
+        "z": "852f3c933915c504",
+        "g": "79529a6ab11a4b2f",
+        "name": "Relay B1",
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "value": "Relay B1",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_PIN",
+                "value": "12",
+                "type": "num"
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "value": "Shower",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_NOTES",
+                "value": "Was under the oak tree at first.",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "true"
+            }
+        ],
+        "x": 2380,
+        "y": 140,
+        "wires": [
+            [
+                "612a17c5a4f04b99"
+            ],
+            [
+                "686c958f47c085d8"
+            ]
+        ]
+    },
+    {
+        "id": "8022b1a5873299ff",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "79529a6ab11a4b2f",
+        "name": "switch on",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 2200,
+        "y": 100,
+        "wires": [
+            [
+                "612e4797eec49bb5"
+            ]
+        ]
+    },
+    {
+        "id": "ae95cec96ad774f5",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "79529a6ab11a4b2f",
+        "name": "switch off",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 2200,
+        "y": 140,
+        "wires": [
+            [
+                "612e4797eec49bb5"
+            ]
+        ]
+    },
+    {
+        "id": "7dd6042a5751706f",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "79529a6ab11a4b2f",
+        "name": "-> relay B1 - http set state",
+        "links": [
+            "d1c3ed2044e65fff"
+        ],
+        "x": 2150,
+        "y": 180,
+        "wires": [
+            [
+                "612e4797eec49bb5"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "686c958f47c085d8",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "g": "79529a6ab11a4b2f",
+        "name": "-> Relay Cache",
+        "mode": "link",
+        "links": [
+            "f53df6918abc401a"
+        ],
+        "x": 2560,
+        "y": 160,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "7cf4bcc5c42281bf",
+        "type": "rpi-gpio out",
+        "z": "852f3c933915c504",
+        "g": "6ab9cdb71e88882e",
+        "name": "Relay B2 - GPIO 16",
+        "pin": "16",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 2570,
         "y": 280,
         "wires": []
+    },
+    {
+        "id": "102c423d34e48f1d",
+        "type": "subflow:4403274913bf54ba",
+        "z": "852f3c933915c504",
+        "g": "6ab9cdb71e88882e",
+        "name": "Relay B2",
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "value": "Relay B2",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_PIN",
+                "value": "16",
+                "type": "num"
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "value": "Shower",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_NOTES",
+                "value": "Was under the oak tree at first.",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "true"
+            }
+        ],
+        "x": 2380,
+        "y": 320,
+        "wires": [
+            [
+                "7cf4bcc5c42281bf"
+            ],
+            [
+                "56afb84d5587aef0"
+            ]
+        ]
+    },
+    {
+        "id": "06130a32898f0cf4",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "6ab9cdb71e88882e",
+        "name": "switch on",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 2200,
+        "y": 280,
+        "wires": [
+            [
+                "102c423d34e48f1d"
+            ]
+        ]
+    },
+    {
+        "id": "28fb404ed4ae1821",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "6ab9cdb71e88882e",
+        "name": "switch off",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 2200,
+        "y": 320,
+        "wires": [
+            [
+                "102c423d34e48f1d"
+            ]
+        ]
+    },
+    {
+        "id": "52086c0101e66cba",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "6ab9cdb71e88882e",
+        "name": "-> relay B2 - http set state",
+        "links": [
+            "cb5728220bed004c"
+        ],
+        "x": 2150,
+        "y": 360,
+        "wires": [
+            [
+                "102c423d34e48f1d"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "56afb84d5587aef0",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "g": "6ab9cdb71e88882e",
+        "name": "-> Relay Cache",
+        "mode": "link",
+        "links": [
+            "f53df6918abc401a"
+        ],
+        "x": 2560,
+        "y": 340,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "b82d4e3551b1aa26",
+        "type": "rpi-gpio out",
+        "z": "852f3c933915c504",
+        "g": "1e81e622813faacd",
+        "name": "Relay B3 - GPIO 20",
+        "pin": "20",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 2570,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "ff627e47371576ab",
+        "type": "subflow:4403274913bf54ba",
+        "z": "852f3c933915c504",
+        "g": "1e81e622813faacd",
+        "name": "Relay B3",
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "value": "Relay B3",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_PIN",
+                "value": "20",
+                "type": "num"
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "value": "Shower",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_NOTES",
+                "value": "Was under the oak tree at first.",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "true"
+            }
+        ],
+        "x": 2380,
+        "y": 500,
+        "wires": [
+            [
+                "b82d4e3551b1aa26"
+            ],
+            [
+                "73077a873a6ca2a1"
+            ]
+        ]
+    },
+    {
+        "id": "a2ca7eb94314dd08",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "1e81e622813faacd",
+        "name": "switch on",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 2200,
+        "y": 460,
+        "wires": [
+            [
+                "ff627e47371576ab"
+            ]
+        ]
+    },
+    {
+        "id": "72142094bd7e908a",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "1e81e622813faacd",
+        "name": "switch off",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 2200,
+        "y": 500,
+        "wires": [
+            [
+                "ff627e47371576ab"
+            ]
+        ]
+    },
+    {
+        "id": "1e8b4f1e4387df3c",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "1e81e622813faacd",
+        "name": "-> relay B3 - http set state",
+        "links": [
+            "e8bfb47f28adc30c"
+        ],
+        "x": 2150,
+        "y": 540,
+        "wires": [
+            [
+                "ff627e47371576ab"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "73077a873a6ca2a1",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "g": "1e81e622813faacd",
+        "name": "-> Relay Cache",
+        "mode": "link",
+        "links": [
+            "f53df6918abc401a"
+        ],
+        "x": 2560,
+        "y": 520,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "f1d9a5c018e51cdc",
+        "type": "rpi-gpio out",
+        "z": "852f3c933915c504",
+        "g": "2e357d29983e5265",
+        "name": "Relay B4 - GPIO 24",
+        "pin": "21",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 2570,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "809dbdad62d6b5c9",
+        "type": "subflow:4403274913bf54ba",
+        "z": "852f3c933915c504",
+        "g": "2e357d29983e5265",
+        "name": "Relay B4",
+        "env": [
+            {
+                "name": "RELAY_NAME",
+                "value": "Relay B4",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_PIN",
+                "value": "21",
+                "type": "num"
+            },
+            {
+                "name": "RELAY_LOCATION",
+                "value": "Shower",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_NOTES",
+                "value": "Was under the oak tree at first.",
+                "type": "str"
+            },
+            {
+                "name": "RELAY_START_STATE",
+                "type": "bool",
+                "value": "true"
+            }
+        ],
+        "x": 2380,
+        "y": 680,
+        "wires": [
+            [
+                "f1d9a5c018e51cdc"
+            ],
+            [
+                "43267e0d33ce3f41"
+            ]
+        ]
+    },
+    {
+        "id": "60a64461138a39c6",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "2e357d29983e5265",
+        "name": "switch on",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "on",
+        "payloadType": "str",
+        "x": 2200,
+        "y": 640,
+        "wires": [
+            [
+                "809dbdad62d6b5c9"
+            ]
+        ]
+    },
+    {
+        "id": "d0b115abf3dc1125",
+        "type": "inject",
+        "z": "852f3c933915c504",
+        "g": "2e357d29983e5265",
+        "name": "switch off",
+        "props": [
+            {
+                "p": "action",
+                "v": "set",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 2200,
+        "y": 680,
+        "wires": [
+            [
+                "809dbdad62d6b5c9"
+            ]
+        ]
+    },
+    {
+        "id": "e797d55e575d1812",
+        "type": "link in",
+        "z": "852f3c933915c504",
+        "g": "2e357d29983e5265",
+        "name": "-> relay B4 - http set state",
+        "links": [
+            "f60727e06ccc1618"
+        ],
+        "x": 2150,
+        "y": 720,
+        "wires": [
+            [
+                "809dbdad62d6b5c9"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "43267e0d33ce3f41",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "g": "2e357d29983e5265",
+        "name": "-> Relay Cache",
+        "mode": "link",
+        "links": [
+            "f53df6918abc401a"
+        ],
+        "x": 2560,
+        "y": 700,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "2fca94ae0d33c8b0",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay A4 - http set state ->",
+        "mode": "link",
+        "links": [
+            "bf25a4ecd93d7e6d"
+        ],
+        "x": 720,
+        "y": 280,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "18c2e1993bfd479a",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay A3 - http set state ->",
+        "mode": "link",
+        "links": [
+            "f921acd58adfb9bf"
+        ],
+        "x": 720,
+        "y": 240,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "d1c3ed2044e65fff",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay B1 - http set state ->",
+        "mode": "link",
+        "links": [
+            "7dd6042a5751706f"
+        ],
+        "x": 720,
+        "y": 320,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "cb5728220bed004c",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay B2 - http set state ->",
+        "mode": "link",
+        "links": [
+            "52086c0101e66cba"
+        ],
+        "x": 720,
+        "y": 360,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "f60727e06ccc1618",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay B4 - http set state ->",
+        "mode": "link",
+        "links": [
+            "e797d55e575d1812"
+        ],
+        "x": 720,
+        "y": 440,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "e8bfb47f28adc30c",
+        "type": "link out",
+        "z": "852f3c933915c504",
+        "name": "relay B3 - http set state ->",
+        "mode": "link",
+        "links": [
+            "1e8b4f1e4387df3c"
+        ],
+        "x": 720,
+        "y": 400,
+        "wires": [],
+        "l": true
     }
 ]
