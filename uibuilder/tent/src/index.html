@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tent management dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./styles.css" type="text/css">
+
+    <!-- Your own CSS (defaults to loading uibuilders css)-->
+    <link type="text/css" rel="stylesheet" href="./index.css" media="all">
+
+    <!-- #region Supporting Scripts. These MUST be in the right order. Note no leading / -->
+    <script defer src="../uibuilder/uibuilder.iife.min.js">
+        /* THE UIBUILDER LIBRARY MUST BE IN THE HTML! DO NOT REMOVE */
+    </script>
+    <!-- <script defer src="./index.js">/* OPTIONAL: Put your custom code in that */</script> -->
+    <!-- #endregion -->
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌱 Berry Pi Grow Tent Monitor</h1>
+            <div id="air_temp_grid" class="sensor-grid">
+            </div>
+            <div id="air_humidity_grid" class="sensor-grid">
+            </div>
+            <div id="water_temp_grid" class="sensor-grid">
+                <div class="sensor-card">
+                    <div class="sensor-label">💧 Water Temperature</div>
+                    <div id="waterTempValue1" class="sensor-value">--°C</div>
+                </div>
+                <div class="sensor-card">
+                    <div class="sensor-label">💧 Water Temperature</div>
+                    <div id="waterTempValue2" class="sensor-value">--°C</div>
+                </div>
+            </div>
+            <div id="misc_sensor_grid" class="sensor-grid">
+                <div class="sensor-card">
+                    <div class="sensor-label">💧 Flood Sensor</div>
+                    <div id="floodValue" class="sensor-value">--</div>
+                </div>
+            </div>
+        <div class="sensor-card">
+            <div class="sensor-label">🔌 Relays</div>
+            <div id="relays">
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
